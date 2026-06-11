@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniVibe - Interactive Gen Z Campus Social Platform UI/UX Simulator</title>
+  <meta name="description" content="Explore 10 distinct visual concepts and 20 high-fidelity interactive screens for UniVibe, a university social network designed for Gen Z. Built with HTML, CSS, and JS.">
+  
+  <!-- Core stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Design specification metadata db -->
+  <script src="design_specs.js" defer></script>
+  
+  <!-- Interactive simulator logic -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- Cyber Y2K Theme Scanlines Background Overlay -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Main Grid Workspace -->
+  <main class="workspace-wrapper" id="main-workspace">
+    
+    <!-- LEFT PANEL: Figma Design Specs Explorer -->
+    <section class="panel panel-left" aria-label="Design Specifications Panel">
+      <div class="panel-title">
+        <span>Figma Design Deck</span>
+        <span class="badge-spec" id="spec-badge-label">Active Spec</span>
+      </div>
+      
+      <!-- Theme Selection Chips Scroller -->
+      <nav class="theme-scroller" aria-label="Theme selection">
+        <button class="theme-chip active" data-theme="aurora_glass" onclick="switchTheme('aurora_glass')">Aurora Glass</button>
+        <button class="theme-chip" data-theme="neo_brutalist" onclick="switchTheme('neo_brutalist')">Neo-Brutalist</button>
+        <button class="theme-chip" data-theme="liquid_3d" onclick="switchTheme('liquid_3d')">Liquid 3D</button>
+        <button class="theme-chip" data-theme="cyber_y2k" onclick="switchTheme('cyber_y2k')">Cyber Y2K</button>
+        <button class="theme-chip" data-theme="bento_grid" onclick="switchTheme('bento_grid')">Bento Grid</button>
+        <button class="theme-chip" data-theme="dynamic_island" onclick="switchTheme('dynamic_island')">Dynamic Island</button>
+        <button class="theme-chip" data-theme="dark_neon" onclick="switchTheme('dark_neon')">Dark Neon</button>
+        <button class="theme-chip" data-theme="cozy_study" onclick="switchTheme('cozy_study')">Cozy Study</button>
+        <button class="theme-chip" data-theme="ai_companion" onclick="switchTheme('ai_companion')">AI Companion</button>
+        <button class="theme-chip" data-theme="spatial" onclick="switchTheme('spatial')">Spatial OS</button>
+      </nav>
+
+      <!-- Specifications Text Renderer -->
+      <div class="specs-content" id="specs-panel-content">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- CENTER PANEL: Mobile Phone Simulator Frame -->
+    <section class="panel panel-center" id="simulator-panel-panel" aria-label="Mobile Device Simulator">
+      
+      <!-- Overlapping Particle & Confetti Canvas Overlay -->
+      <div class="confetti-canvas-container" id="confetti-container" aria-hidden="true"></div>
+
+      <!-- iPhone Bezel Device -->
+      <div class="phone-mockup" id="mockup-device">
+        
+        <!-- Dynamic Island Notch Pill -->
+        <div class="dynamic-island-container">
+          <div class="dynamic-island" id="notch-island" onclick="this.classList.toggle('expanded')" role="button" aria-expanded="false" aria-label="Dynamic Island Widget">
+            <div class="island-compact">
+              <span style="color:var(--accent-color); font-size:0.65rem;">🟢</span>
+              <span style="font-weight:600; font-size:0.65rem;" id="island-status-text">Aurora Glass</span>
+            </div>
+            <div class="island-expanded-content">
+              <div>
+                <span style="font-size:0.65rem; text-transform:uppercase; opacity:0.6; display:block;">Active Vibe OS</span>
+                <span style="font-weight:700; font-size:0.85rem;" id="island-expanded-theme-name">UniVibe Core</span>
+              </div>
+              <span class="app-badge primary" onclick="triggerConfetti(); event.stopPropagation();">Sync</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phone Status Bar -->
+        <header class="phone-status-bar">
+          <time datetime="09:41">9:41</time>
+          <div class="status-bar-icons" aria-label="Network and battery status">
+            <span>📶</span>
+            <span>🔋 100%</span>
+          </div>
+        </header>
+
+        <!-- Dynamic Mobile Screen View Area -->
+        <div class="phone-screen" id="phone-screen-scroller">
+          <div id="phone-screen-content">
+            <!-- Screen layout views injected dynamically by app.js -->
+          </div>
+        </div>
+
+        <!-- Floating Navigation Bottom Bar -->
+        <nav class="phone-navigation" aria-label="Mobile application navigation">
+          <button class="phone-nav-btn active" data-screen="home_feed" onclick="navigateTo('home_feed')" aria-label="Home Feed">
+            <span style="font-size: 1.2rem;">🏠</span>
+            <span style="font-size: 0.6rem;">Feed</span>
+          </button>
+          <button class="phone-nav-btn" data-screen="discover" onclick="navigateTo('discover')" aria-label="Discovery Page">
+            <span style="font-size: 1.2rem;">🔍</span>
+            <span style="font-size: 0.6rem;">Explore</span>
+          </button>
+          <button class="phone-nav-btn" data-screen="ai_match" onclick="navigateTo('ai_match')" aria-label="AI Compatibility Matching">
+            <span style="font-size: 1.2rem;">⚡</span>
+            <span style="font-size: 0.6rem;">Match</span>
+          </button>
+          <button class="phone-nav-btn" data-screen="chat" onclick="navigateTo('chat')" aria-label="Direct Messaging">
+            <span style="font-size: 1.2rem;">💬</span>
+            <span style="font-size: 0.6rem;">Chats</span>
+          </button>
+          <button class="phone-nav-btn" data-screen="profile" onclick="navigateTo('profile')" aria-label="User Profile">
+            <span style="font-size: 1.2rem;">👤</span>
+            <span style="font-size: 0.6rem;">Vibe</span>
+          </button>
+        </nav>
+
+        <!-- iOS Home Indicator Pill -->
+        <div class="home-indicator" aria-hidden="true"></div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT PANEL: Screen Navigator & Interactivity Hub -->
+    <section class="panel panel-right" aria-label="Screen Directory Panel">
+      <div class="panel-title">
+        <span>20 Screen Directory</span>
+        <span class="badge-spec">Directory</span>
+      </div>
+
+      <!-- Navigation tabs scroll box -->
+      <nav class="tab-list-container" aria-label="Mock screens list">
+        <button class="screen-link active" data-screen="splash" onclick="navigateTo('splash')">
+          <span>1. Splash Screen</span>
+          <span class="screen-number">01</span>
+        </button>
+        <button class="screen-link" data-screen="login" onclick="navigateTo('login')">
+          <span>2. Login Screen</span>
+          <span class="screen-number">02</span>
+        </button>
+        <button class="screen-link" data-screen="onboarding" onclick="navigateTo('onboarding')">
+          <span>3. Onboarding Flow</span>
+          <span class="screen-number">03</span>
+        </button>
+        <button class="screen-link" data-screen="quiz" onclick="navigateTo('quiz')">
+          <span>4. Interest Quiz</span>
+          <span class="screen-number">04</span>
+        </button>
+        <button class="screen-link" data-screen="home_feed" onclick="navigateTo('home_feed')">
+          <span>5. Home Feed</span>
+          <span class="screen-number">05</span>
+        </button>
+        <button class="screen-link" data-screen="discover" onclick="navigateTo('discover')">
+          <span>6. Discover Page</span>
+          <span class="screen-number">06</span>
+        </button>
+        <button class="screen-link" data-screen="ai_match" onclick="navigateTo('ai_match')">
+          <span>7. AI Match Page</span>
+          <span class="screen-number">07</span>
+        </button>
+        <button class="screen-link" data-screen="swipe" onclick="navigateTo('swipe')">
+          <span>8. Swipe Cards</span>
+          <span class="screen-number">08</span>
+        </button>
+        <button class="screen-link" data-screen="profile" onclick="navigateTo('profile')">
+          <span>9. User Profile</span>
+          <span class="screen-number">09</span>
+        </button>
+        <button class="screen-link" data-screen="chat" onclick="navigateTo('chat')">
+          <span>10. Chat Screen</span>
+          <span class="screen-number">10</span>
+        </button>
+        <button class="screen-link" data-screen="community" onclick="navigateTo('community')">
+          <span>11. Community Space</span>
+          <span class="screen-number">11</span>
+        </button>
+        <button class="screen-link" data-screen="events" onclick="navigateTo('events')">
+          <span>12. Event Page</span>
+          <span class="screen-number">12</span>
+        </button>
+        <button class="screen-link" data-screen="notifications" onclick="navigateTo('notifications')">
+          <span>13. Notifications</span>
+          <span class="screen-number">13</span>
+        </button>
+        <button class="screen-link" data-screen="leaderboard" onclick="navigateTo('leaderboard')">
+          <span>14. Leaderboard</span>
+          <span class="screen-number">14</span>
+        </button>
+        <button class="screen-link" data-screen="settings" onclick="navigateTo('settings')">
+          <span>15. Settings</span>
+          <span class="screen-number">15</span>
+        </button>
+        <button class="screen-link" data-screen="theme_customization" onclick="navigateTo('theme_customization')">
+          <span>16. Theme Customizer</span>
+          <span class="screen-number">16</span>
+        </button>
+        <button class="screen-link" data-screen="music" onclick="navigateTo('music')">
+          <span>17. Music Sharing</span>
+          <span class="screen-number">17</span>
+        </button>
+        <button class="screen-link" data-screen="study_group" onclick="navigateTo('study_group')">
+          <span>18. Study Group Page</span>
+          <span class="screen-number">18</span>
+        </button>
+        <button class="screen-link" data-screen="clubs" onclick="navigateTo('clubs')">
+          <span>19. Club Dashboard</span>
+          <span class="screen-number">19</span>
+        </button>
+        <button class="screen-link" data-screen="search" onclick="navigateTo('search')">
+          <span>20. Search Interface</span>
+          <span class="screen-number">20</span>
+        </button>
+      </nav>
+
+      <!-- Bottom Control Center panel triggers -->
+      <footer class="control-hub">
+        <span class="hub-section-title">Interactivity Hub</span>
+        <div class="control-btn-grid">
+          <button class="control-btn" onclick="triggerConfetti()">🎉 Sparkles</button>
+          <button class="control-btn" onclick="triggerHaptic()">📳 Haptic Scan</button>
+        </div>
+
+        <span class="hub-section-title" style="margin-top:4px;">Accessibility Overrides</span>
+        <div class="control-btn-grid">
+          <button class="control-btn" id="accessibility-btn-contrast" onclick="toggleAccessibility('contrast')">🌓 High Contrast</button>
+          <button class="control-btn" id="accessibility-btn-colorblind" onclick="toggleAccessibility('colorblind')">🎨 Colorblind Filter</button>
+          <button class="control-btn" id="accessibility-btn-text" onclick="toggleAccessibility('text')" style="grid-column: span 2;">📝 Scale Large Text</button>
+        </div>
+      </footer>
+    </section>
+
+  </main>
+
+</body>
+</html>
